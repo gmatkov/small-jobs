@@ -7,11 +7,13 @@ const {
   label,
   placeholder,
   rows = 5,
+  maxlength,
 } = defineProps<{
   name: string;
   label?: string;
   placeholder?: string;
   rows?: number | string;
+  maxlength?: number;
   error?: string;
 }>();
 </script>
@@ -27,6 +29,7 @@ const {
       :id="name"
       :placeholder="placeholder"
       :rows="rows"
+      :maxlength="maxlength"
       :class="['textarea-field', { 'is-invalid': error }]" />
 
     <span v-if="error" class="error-text">

@@ -22,7 +22,6 @@
   padding: 0 24px;
   box-sizing: border-box;
   font-size: 1rem;
-  color: #0f172a;
 }
 
 @media (max-width: 640px) {

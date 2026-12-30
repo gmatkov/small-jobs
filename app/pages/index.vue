@@ -1,11 +1,7 @@
 <template>
-  <div class="page-content">
-    <SectionsHero />
-    <SectionsTrustBar />
-    <SectionsJobsPreview />
-  </div>
+  <SectionsHero />
+  <SectionsJobsPreview />
+  <SectionsTrustBar />
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

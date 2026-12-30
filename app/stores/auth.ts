@@ -19,11 +19,22 @@ export const useAuthStore = defineStore(
 
     async function login(email: string, password: string) {
       isLoading.value = true;
-      console.log(email);
+      error.value = null;
       try {
         await authServices.login(email, password);
-      } catch (err: any) {
-        error.value = err?.statusMessage || 'Prijava neuspjesna';
+        return true;
+      } catch (err: unknown) {
+        error.value =
+          typeof err === 'object' &&
+          err !== null &&
+          'data' in err &&
+          typeof err.data === 'object' &&
+          err.data !== null &&
+          'statusMessage' in err.data &&
+          typeof err.data.statusMessage === 'string'
+            ? err.data.statusMessage
+            : 'Prijava nije uspjela. Pokušajte ponovno.';
+        return false;
       } finally {
         isLoading.value = false;
       }

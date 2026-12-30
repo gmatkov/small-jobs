@@ -17,8 +17,8 @@ const registerSchema = z.object({
   lastName: z.string().min(1, { message: 'Prezime je obavezno.' }),
   phone: z.string().min(1, { message: 'Broj telefona je obavezan.' }),
   city: z.string().min(1, { message: 'Grad je obavezan.' }),
-  postalCode: z.string().min(1, { message: 'Poštanski broj je obavezan.' }),
-  userType: z.enum(['client', 'craftsman'], {
+  postalCode: postalCodeSchema,
+  userType: z.enum(['client', 'provider'], {
     message: 'Morate odabrati ulogu.',
   }),
 });
@@ -89,7 +89,7 @@ export default defineEventHandler(async (event) => {
     last_name: lastName.trim(),
     phone: phone.trim(),
     city: city.trim(),
-    postal_code: postalCode.trim(),
+    postal_code: postalCode,
     user_type: userType,
   });
 

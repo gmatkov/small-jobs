@@ -8,7 +8,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap',
         },
       ],
     },

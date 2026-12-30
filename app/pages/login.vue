@@ -2,7 +2,8 @@
 const route = useRoute();
 
 const loginMessages: Record<string, string> = {
-  create_ad: 'Prije objave oglasa morate se logirati.',
+  create_job:
+    'Za objavu oglasa morate biti prijavljeni. Prijavite se ili registrirajte.',
   general: 'Za pristup ovoj stranici potrebna je prijava.',
 };
 
@@ -12,7 +13,18 @@ const alertMessage = computed(() => {
   return loginMessages[messageKey] || loginMessages.general;
 });
 
-const redirectTo = (route.query.redirect as string) || '/';
+const redirectTo = computed(() => {
+  const redirect = route.query.redirect;
+  if (
+    typeof redirect === 'string' &&
+    redirect.startsWith('/') &&
+    !redirect.startsWith('//') &&
+    !/[\\\u0000-\u001f\u007f]/.test(redirect)
+  ) {
+    return redirect;
+  }
+  return '/dashboard';
+});
 </script>
 <template>
   <AuthLoginForm :message="alertMessage" :redirect="redirectTo" />

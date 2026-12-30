@@ -10,25 +10,17 @@ const handleClick = () => {
   <header class="site-header">
     <div class="header-container">
       <div class="header-left">
-        <svg
-          xmlns="http://w3.org"
-          height="24px"
-          viewBox="0 -960 960 960"
-          width="24px"
-          fill="#0d9489"
-          class="menu-icon">
-          <path
-            d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
-        </svg>
-
         <NuxtLink to="/" class="logo-link">
-          <span class="logo-text">Portal</span>
+          <img src="/mp.avif" height="50" width="50" />
+          <span class="logo-text"
+            >mali<span class="logo-text-dark">poslovi.hr</span></span
+          >
         </NuxtLink>
       </div>
 
       <div class="header-right">
         <NuxtLink v-if="!isAuthenticated" to="/login" class="login-button">
-          <svg
+          <!-- <svg
             xmlns="http://w3.org"
             height="20px"
             viewBox="0 -960 960 960"
@@ -36,7 +28,7 @@ const handleClick = () => {
             fill="#94a3b8">
             <path
               d="M480-120v-80h280v-560H480v-80h280q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H480Zm-80-160-55-58 102-102H120v-80h327L345-622l55-58 200 200-200 200Z" />
-          </svg>
+          </svg> -->
           <span>Prijava</span>
         </NuxtLink>
         <div v-else @click="handleClick" class="login-button">
@@ -51,11 +43,25 @@ const handleClick = () => {
           </svg>
           <span>Odjava</span>
         </div>
-
-        <span>{{ user?.email }}</span>
-        <div class="avatar-container">
+        <NuxtLink
+          v-if="!isAuthenticated"
+          to="/auth/registration"
+          class="login-button primary">
+          <!-- <svg
+            xmlns="http://w3.org"
+            height="20px"
+            viewBox="0 -960 960 960"
+            width="20px"
+            fill="#94a3b8">
+            <path
+              d="M480-120v-80h280v-560H480v-80h280q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H480Zm-80-160-55-58 102-102H120v-80h327L345-622l55-58 200 200-200 200Z" />
+          </svg> -->
+          <span>Registracija</span>
+        </NuxtLink>
+        <!-- <span>{{ user?.email }}</span> -->
+        <!-- <div class="avatar-container">
           <img alt="User profile photo" class="avatar-img" src="/avatar.avif" />
-        </div>
+        </div> -->
       </div>
     </div>
   </header>
@@ -89,7 +95,6 @@ const handleClick = () => {
   box-sizing: border-box;
 }
 
-/* Lijeva sekcija */
 .header-left {
   display: flex;
   align-items: center;
@@ -109,8 +114,12 @@ const handleClick = () => {
 .logo-text {
   font-size: 1.5rem;
   font-weight: 900;
-  color: #0d9489;
+  color: var(--primary);
   letter-spacing: -0.05em;
+  margin-left: 10px;
+}
+.logo-text-dark {
+  color: var(--text-primary);
 }
 
 /* Desna sekcija */
@@ -128,8 +137,8 @@ const handleClick = () => {
   padding: 8px 16px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #334155;
-  background-color: #ffffff;
+  color: var(--text-primary);
+  background-color: var(--background);
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   text-decoration: none;
@@ -137,10 +146,14 @@ const handleClick = () => {
     background-color 0.2s,
     transform 0.1s;
   cursor: pointer;
+  &.primary {
+    background-color: var(--primary);
+    color: #fff;
+  }
 }
 
 .login-button:hover {
-  background-color: #f8fafc;
+  transform: scale(1.02);
 }
 
 .login-button:active {

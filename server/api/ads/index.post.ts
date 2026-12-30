@@ -2,10 +2,18 @@ import { serverSupabaseClient } from '#supabase/server';
 import { z } from 'zod';
 
 const createAdSchema = z.object({
-  title: z.string().trim().min(1, 'Naslov je obavezan'),
-  description: z.string().trim().min(1, 'Opis je obavezan'),
+  title: z
+    .string()
+    .trim()
+    .min(1, 'Naslov je obavezan')
+    .max(100, 'Naslov može imati najviše 100 znakova'),
+  description: z
+    .string()
+    .trim()
+    .min(1, 'Opis je obavezan')
+    .max(1000, 'Opis može imati najviše 1000 znakova'),
   category_id: z.string().uuid('Kategorija nije ispravna'),
-  postal_code: z.string().trim().min(1, 'Poštanski broj je obavezan'),
+  postal_code: postalCodeSchema,
   location: z.string().trim().min(1, 'Lokacija je obavezna'),
   price: z.number().int().positive().nullable(),
   contact_method: z.enum(['message', 'phone', 'both']),
@@ -60,7 +68,7 @@ export default defineEventHandler(async (event) => {
 
     throw createError({
       statusCode: 400,
-      statusMessage: error.message,
+      statusMessage: "Greška prilikom kreiranja oglasa",
     });
   }
 
