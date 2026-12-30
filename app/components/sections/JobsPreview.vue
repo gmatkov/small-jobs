@@ -8,10 +8,10 @@ const jobsData = computed(() => jobs.value?.slice(0, 3));
   <section class="jobs-section">
     <div class="jobs-header">
       <h2 class="jobs-title">Aktualni poslovi</h2>
-      <p class="jobs-subtitle">
+      <!-- <p class="jobs-subtitle">
         Pogledajte tko sve traži vaše usluge. Pronađite idealan klijent u vašoj
         blizini i počnite planirati svoj tjedan.
-      </p>
+      </p> -->
     </div>
 
     <div class="jobs-grid">

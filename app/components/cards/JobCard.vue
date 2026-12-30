@@ -97,12 +97,11 @@ const { job } = defineProps<{
 }
 .client-name {
   font-size: 0.875rem;
-  color: #64748b;
   font-weight: 500;
 }
 .time-stamp {
   font-size: 0.875rem;
-  color: #94a3b8;
+  color: var(--secondary);
   margin: 0;
 }
 .price-badge {
@@ -114,19 +113,19 @@ const { job } = defineProps<{
 }
 .price-text {
   font-size: 0.875rem;
-  color: #0d9489;
+  color: var(--primary);
   font-weight: 600;
 }
 .frequency-text {
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--secondary);
   text-align: center;
   margin: 0;
 }
 .job-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-primary);
   margin: 0 0 24px 0;
   transition: color 0.2s;
   display: -webkit-box;
@@ -134,12 +133,9 @@ const { job } = defineProps<{
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.job-card:hover .job-title {
-  color: #0d9489;
-}
+
 .job-desc {
   font-size: 0.875rem;
-  color: #475569;
   margin: 4px 0 8px 0;
   line-height: 1.5;
   display: -webkit-box;
@@ -153,19 +149,7 @@ const { job } = defineProps<{
   gap: 12px;
   margin-bottom: 32px;
 }
-.meta-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #475569;
-}
-.meta-icon {
-  width: 16px;
-  height: 16px;
-}
-.meta-text {
-  font-size: 0.937rem;
-}
+
 .card-bottom {
   margin-top: auto;
   padding-top: 24px;

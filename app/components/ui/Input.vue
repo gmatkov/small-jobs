@@ -7,12 +7,16 @@ const {
   type = 'text',
   placeholder,
   disabled = false,
+  maxlength,
+  inputmode,
 } = defineProps<{
   name: string;
   label?: string;
   type?: string;
   placeholder?: string;
   disabled?: boolean;
+  maxlength?: string | number;
+  inputmode?: 'text' | 'numeric' | 'tel' | 'email';
   error?: string;
 }>();
 </script>
@@ -29,7 +33,9 @@ const {
       :type="type"
       :placeholder="placeholder"
       :disabled="disabled"
-      class="input-field" />
+      :maxlength="maxlength"
+      :inputmode="inputmode"
+      :class="['input-field', { 'is-invalid': error }]" />
 
     <span v-if="error" class="error-text">
       {{ error }}

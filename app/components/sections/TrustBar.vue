@@ -137,7 +137,7 @@
 }
 
 .cta-button {
-  background-color: #0d9489;
+  background-color: var(--primary);
   color: #ffffff;
   padding: 16px 40px;
   border-radius: 9999px;

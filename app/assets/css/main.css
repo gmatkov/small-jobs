@@ -1,7 +1,10 @@
+@import 'button.css';
+
 :root {
-  --primary: #006a63;
+  --primary: #0d9488;
+  --primary1: #00a6eb;
   --secondary: #526069;
-  --on-background: #1a1c1c;
+  --text-primary: #1a1c1c;
   --background: #f9f9f9;
   --outline-variant: #bdc9c6;
   --error: #ba1a1a;
@@ -13,9 +16,33 @@ body {
   padding: 0;
   font-family: 'Manrope', sans-serif;
   background-color: var(--background);
-  color: var(--on-background);
+  color: var(--text-primary);
 }
 
 .text-green {
   color: var(--primary);
+}
+
+h1 {
+  font-size: 2rem;
+  @media (min-width: 768px) {
+    font-size: 3rem;
+  }
+}
+
+a,
+a:visited {
+  color: var(--primary);
+}
+
+@media (max-width: 767px) {
+  .hidden-sm {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .hidden-lg {
+    display: none !important;
+  }
 }

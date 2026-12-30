@@ -14,12 +14,12 @@ const {
   <button
     :type="type"
     :disabled="disabled"
-    :class="['ui-button', `btn-${variant}`]">
+    :class="['ui-button btn', `btn-${variant}`]">
     <slot />
   </button>
 </template>
 
-<style scoped>
+<!-- <style scoped>
 .ui-button {
   width: 100%;
   height: 56px;
@@ -60,8 +60,51 @@ const {
   color: #ffffff;
 }
 
+.btn-link {
+  background-color: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  box-shadow: 0 10px 15px -3px rgba(13, 148, 137, 0.2);
+}
+
+.btn {
+  width: 100%;
+  padding: 20px 32px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-sizing: border-box;
+  text-decoration: none;
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.btn-primary {
+  background-color: #0d9489;
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 10px 15px -3px rgba(13, 148, 137, 0.2);
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+.btn-secondary {
+  background-color: #f0fdfa;
+  color: #0d9489;
+  border: 1px solid rgba(13, 148, 137, 0.1);
+}
+
+.btn-secondary:active {
+  transform: scale(0.95);
+}
+
 .btn-primary:hover {
-  background-color: #00504a;
+  background-color: red;
 }
 
 .btn-secondary {
@@ -79,4 +122,4 @@ const {
     width: auto;
   }
 }
-</style>
+</style> -->
